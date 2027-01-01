@@ -285,21 +285,6 @@ h1 {
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 120ms ease-out, opacity 120ms ease-out;
-}
-button.ep-col {
-  appearance: none;
-  border: 1px dashed rgba(120,120,128,.28);
-  font-family: inherit;
-  cursor: pointer;
-}
-button.ep-col.is-edited {
-  border-style: solid;
-  border-color: rgba(16,185,129,.45);
-}
-.ep-col:active {
-  transform: scale(.97);
-  opacity: .72;
 }
 .ep-sub {
   font-size: 10px;
@@ -487,113 +472,6 @@ button.ep-col.is-edited {
   }
 }
 
-.ep-editor-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.38);
-  z-index: 40;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-}
-.ep-editor-backdrop.show { display: flex; }
-.ep-editor {
-  width: 100%;
-  max-width: 520px;
-  background: var(--card);
-  border-radius: 20px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.22);
-}
-.ep-editor-title {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-.ep-editor-sub {
-  font-size: 12px;
-  color: var(--quiet);
-  margin-top: -6px;
-}
-.ep-editor-input {
-  width: 100%;
-  min-height: 46px;
-  border-radius: 12px;
-  border: 1px solid rgba(120,120,128,.32);
-  background: var(--fill);
-  color: var(--text);
-  padding: 0 14px;
-  font-family: inherit;
-  font-size: 16px;
-}
-.ep-editor-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
-.btn-save {
-  appearance: none;
-  border: 0;
-  border-radius: 12px;
-  min-height: 44px;
-  padding: 0 16px;
-  background: var(--text);
-  color: var(--ground);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-soft {
-  appearance: none;
-  border: 0;
-  border-radius: 12px;
-  min-height: 44px;
-  padding: 0 14px;
-  background: var(--fill);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ep-picker {
-  max-height: 220px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 14px;
-  background: var(--fill);
-  padding: 6px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  border: 1px solid rgba(120,120,128,.2);
-}
-.ep-opt {
-  appearance: none;
-  border: 0;
-  border-radius: 10px;
-  min-height: 44px;
-  padding: 0 4px;
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ep-opt.selected {
-  background: var(--text);
-  color: var(--ground);
-}
-.ep-opt:active {
-  transform: scale(.96);
-}
-
 .toast {
   position: fixed;
   left: 50%;
@@ -679,19 +557,6 @@ button.ep-col.is-edited {
   </div>
 </div>
 
-<div class="ep-editor-backdrop" id="ep-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ep-editor-title">
-  <form class="ep-editor" id="ep-editor-form">
-    <div class="ep-editor-title" id="ep-editor-title">무료 회차 입력</div>
-    <div class="ep-editor-sub" id="ep-editor-sub">스크롤해서 회차를 누르거나 직접 입력하세요.</div>
-    <div class="ep-picker" id="ep-picker" role="listbox" aria-label="회차 선택"></div>
-    <input type="text" class="ep-editor-input" id="ep-editor-input" placeholder="직접 입력 (예: 42화, 완결)" autocomplete="off" aria-label="무료 회차 직접 입력">
-    <div class="ep-editor-actions">
-      <button type="button" class="btn-soft" id="ep-editor-cancel">취소</button>
-      <button type="submit" class="btn-save">저장</button>
-    </div>
-  </form>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -753,14 +618,6 @@ button.ep-col.is-edited {
       lsDel("read_at:" + id);
       lsDel("read_ts:" + id);
     }
-  }
-
-  // ---------- 무료 회차 직접 입력 ----------
-  function savedEp(id) { return lsGet("ep:" + id) || ""; }
-  function setSavedEp(id, val) {
-    var clean = (val || "").trim();
-    if (clean) lsSet("ep:" + id, clean);
-    else lsDel("ep:" + id);
   }
 
   // ---------- 업데이트 감지(seen key) ----------
@@ -878,16 +735,13 @@ button.ep-col.is-edited {
     titleLink.appendChild(plat);
     titleLink.addEventListener("click", function () { scheduleAutoRead(item.id); });
 
-    var epBtn = document.createElement("button");
-    epBtn.type = "button";
-    epBtn.className = "ep-col";
-    epBtn.setAttribute("aria-label", item.title + " 무료 회차 입력·수정");
+    var epBox = document.createElement("div");
+    epBox.className = "ep-col";
     var epMain = document.createElement("span");
     var epSub = document.createElement("span");
     epSub.className = "ep-sub";
-    epBtn.appendChild(epMain);
-    epBtn.appendChild(epSub);
-    epBtn.addEventListener("click", function () { openEpEditor(item); });
+    epBox.appendChild(epMain);
+    epBox.appendChild(epSub);
 
     var goLink = document.createElement("a");
     goLink.className = "go-link";
@@ -905,10 +759,10 @@ button.ep-col.is-edited {
 
     row.appendChild(cbWrap);
     row.appendChild(titleLink);
-    row.appendChild(epBtn);
+    row.appendChild(epBox);
     row.appendChild(goLink);
 
-    return { row: row, cb: cb, plat: plat, epBtn: epBtn, epMain: epMain, epSub: epSub };
+    return { row: row, cb: cb, plat: plat, epMain: epMain, epSub: epSub };
   }
 
   // ---------- 렌더 ----------
@@ -940,17 +794,9 @@ button.ep-col.is-edited {
         : item.detail;
       el.plat.appendChild(document.createTextNode(" " + detailText + (rd ? " · " + rd + " 읽음" : "")));
 
-      // 무료 회차
-      var customEp = savedEp(item.id);
-      if (customEp) {
-        el.epMain.textContent = customEp;
-        el.epSub.textContent = "직접 입력";
-        el.epBtn.classList.add("is-edited");
-      } else {
-        el.epMain.textContent = item.ep;
-        el.epSub.textContent = item.ep_note;
-        el.epBtn.classList.remove("is-edited");
-      }
+      // 무료 회차 (표시 전용)
+      el.epMain.textContent = item.ep;
+      el.epSub.textContent = item.ep_note;
 
       var queryOk = q === "" || norm(item.title).indexOf(q) !== -1;
       var show = queryOk && (
@@ -984,66 +830,6 @@ button.ep-col.is-edited {
       chips[c].setAttribute("aria-selected", on ? "true" : "false");
     }
   }
-
-  // ---------- 무료 회차 편집 시트 ----------
-  var editingId = null;
-  var epBackdrop = document.getElementById("ep-editor-backdrop");
-  var epInput = document.getElementById("ep-editor-input");
-  var epTitle = document.getElementById("ep-editor-title");
-  var epSubText = document.getElementById("ep-editor-sub");
-  var epPicker = document.getElementById("ep-picker");
-
-  function parseEpNum(val) {
-    var m = String(val || "").match(/\d+/);
-    return m ? parseInt(m[0], 10) : 0;
-  }
-  function openEpEditor(item) {
-    editingId = item.id;
-    var maxEp = item.max || 300;
-    epTitle.textContent = item.title + " 무료 회차";
-    epSubText.textContent = "1화 ~ " + maxEp + "화 중 스크롤해서 탭하거나 직접 입력하세요.";
-    var currentVal = savedEp(item.id) || item.ep || "";
-    var currentNum = parseEpNum(currentVal);
-    epInput.value = savedEp(item.id);
-
-    var frag = document.createDocumentFragment();
-    for (var n = 1; n <= maxEp; n++) {
-      (function (num) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ep-opt" + (num === currentNum ? " selected" : "");
-        btn.textContent = num + "화";
-        btn.addEventListener("click", function () {
-          setSavedEp(item.id, num + "화");
-          render();
-          closeEpEditor();
-        });
-        frag.appendChild(btn);
-      })(n);
-    }
-    epPicker.innerHTML = "";
-    epPicker.appendChild(frag);
-    epBackdrop.classList.add("show");
-    setTimeout(function () {
-      var sel = epPicker.querySelector(".selected");
-      if (sel) sel.scrollIntoView({ block: "center" });
-      else epPicker.scrollTop = 0;
-    }, 40);
-  }
-  function closeEpEditor() {
-    editingId = null;
-    epBackdrop.classList.remove("show");
-  }
-  document.getElementById("ep-editor-cancel").addEventListener("click", closeEpEditor);
-  epBackdrop.addEventListener("click", function (e) { if (e.target === epBackdrop) closeEpEditor(); });
-  document.getElementById("ep-editor-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (editingId) {
-      setSavedEp(editingId, epInput.value);
-      render();
-    }
-    closeEpEditor();
-  });
 
   // ---------- 칩 / 검색 / 초기화 ----------
   document.querySelectorAll(".chip").forEach(function (ch) {
