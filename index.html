@@ -674,7 +674,7 @@ button.ep-col.is-edited {
   </main>
 
   <div class="foot">
-    <span>제목·상태를 누르면 앱에서 열려요 (안드로이드 앱 직행 · 10초 뒤 읽음 처리)</span>
+    <span>제목·상태를 누르면 앱에서 열려요 (안드로이드 앱 직행 · 5초 뒤 읽음 처리)</span>
     <span>새 업데이트는 자동으로 읽음 해제 · 읽은 작품은 48시간 뒤 목록에서 숨김</span>
   </div>
 </div>
@@ -699,7 +699,7 @@ button.ep-col.is-edited {
   "use strict";
 
   var IS_ANDROID = /Android/i.test(navigator.userAgent || "");
-  var AUTO_READ_MS = 10000;
+  var AUTO_READ_MS = 5000;
   var READ_HIDE_MS = 2 * 24 * 60 * 60 * 1000;
   var APP_PKG = { naver: "com.nhn.android.webtoon", kakao: "com.kakao.page" };
   var FILTERS = ["all", "naver", "kakao", "read"];
@@ -802,7 +802,7 @@ button.ep-col.is-edited {
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
   }
 
-  // ---------- 10초 뒤 자동 읽음 ----------
+  // ---------- 5초 뒤 자동 읽음 ----------
   var readTimers = {};
   var readDeadlines = {};
   function clearAutoRead(id) {
