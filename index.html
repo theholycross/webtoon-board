@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 웹툰 보드</title>
+<meta name="description" content="네이버웹툰·카카오페이지 무료 회차 체크 보드">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="웹툰 보드">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --amber: #FBBF24;
+    --red: #F87171;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+}
+header { margin-bottom: 16px; }
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.stat-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.big-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.big-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin-left: 2px;
+}
+.stat-note {
+  font-size: 13px;
+  color: var(--quiet);
+  margin-top: 4px;
+}
+.reset-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.reset-btn:active { transform: scale(.97); }
+.confirm-bar {
+  display: none;
+  margin-bottom: 14px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 14px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.confirm-bar.show { display: flex; }
+.confirm-actions { display: flex; gap: 8px; }
+.btn-danger {
+  appearance: none; border: 0; border-radius: 10px;
+  min-height: 40px; padding: 0 12px;
+  background: var(--red); color: #fff;
+  font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.btn-cancel {
+  appearance: none; border: 0; border-radius: 10px;
+  min-height: 40px; padding: 0 12px;
+  background: var(--fill); color: var(--text);
+  font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.chip {
+  appearance: none;
+  border: 0;
+  background: var(--card);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.chip .cnt {
+  font-weight: 500;
+  opacity: .62;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.search-box {
+  position: relative;
+  margin-bottom: 14px;
+}
+#search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 48px 0 16px;
+  border: 1px solid rgba(120,120,128,.18);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#search-input::placeholder { color: var(--faint); }
+#search-input:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+#search-input::-webkit-search-cancel-button,
+#search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.search-clear {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+}
+.search-clear.show { display: block; }
+.search-clear:active { transform: translateY(-50%) scale(.94); }
+
+.state-card {
+  display: none;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.state-card.show { display: block; }
+.state-card button {
+  appearance: none;
+  border: 0;
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.board {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.board.loading { display: none; }
+.table-head {
+  order: 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 68px 82px;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 6px;
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.row {
+  order: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 68px 82px;
+  align-items: stretch;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  transition: opacity 160ms ease-out;
+}
+.ep-col {
+  min-height: 56px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+button.ep-col {
+  appearance: none;
+  border: 1px dashed rgba(120,120,128,.28);
+  font-family: inherit;
+  cursor: pointer;
+}
+button.ep-col.is-edited {
+  border-style: solid;
+  border-color: rgba(16,185,129,.45);
+}
+.ep-col:active {
+  transform: scale(.97);
+  opacity: .72;
+}
+.ep-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--quiet);
+}
+.row.done .ep-col {
+  opacity: .62;
+  color: var(--faint);
+}
+.row.hidden { display: none; }
+.cb-wrap {
+  min-width: 44px;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 12px;
+}
+.cb-wrap:active { background: var(--fill); }
+.cb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--quiet);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+.cb:checked {
+  background: var(--key);
+  border-color: var(--key);
+}
+.cb:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border-right: 2.2px solid var(--on-key);
+  border-bottom: 2.2px solid var(--on-key);
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.title-link {
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.title-link:active {
+  transform: scale(.985);
+  opacity: .72;
+}
+.title-line {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.up-dot {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+}
+.platform {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.go-link {
+  min-height: 56px;
+  min-width: 0;
+  padding: 8px 8px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.go-link:active {
+  transform: scale(.97);
+  opacity: .72;
+}
+.go-date {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.row.done {
+  order: 2;
+}
+.row.done .title-line {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+.row.done .title-link,
+.row.done .go-link {
+  opacity: .62;
+}
+.empty {
+  order: 3;
+  display: none;
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.empty.show { display: block; }
+.foot {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--quiet);
+  padding: 0 4px;
+  line-height: 1.5;
+}
+
+.site-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  vertical-align: middle;
+}
+.site-naver {
+  background: rgba(3, 199, 90, .18);
+  color: #029944;
+}
+.site-kakao {
+  background: rgba(254, 229, 0, .32);
+  color: #7c5c00;
+}
+@media (prefers-color-scheme: dark) {
+  .site-naver {
+    background: rgba(3, 199, 90, .24);
+    color: #3be083;
+  }
+  .site-kakao {
+    background: rgba(254, 229, 0, .22);
+    color: #ffe548;
+  }
+}
+
+.ep-editor-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.38);
+  z-index: 40;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.ep-editor-backdrop.show { display: flex; }
+.ep-editor {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+}
+.ep-editor-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ep-editor-sub {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: -6px;
+}
+.ep-editor-input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(120,120,128,.32);
+  background: var(--fill);
+  color: var(--text);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+}
+.ep-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.btn-save {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--text);
+  color: var(--ground);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-soft {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ep-picker {
+  max-height: 220px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  background: var(--fill);
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  border: 1px solid rgba(120,120,128,.2);
+}
+.ep-opt {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ep-opt.selected {
+  background: var(--text);
+  color: var(--ground);
+}
+.ep-opt:active {
+  transform: scale(.96);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>내 웹툰 보드</h1>
+      <div class="sub" id="sub-info">불러오는 중…</div>
+    </div>
+  </header>
+
+  <section class="stat-card" aria-live="polite">
+    <div>
+      <div class="big-num"><span id="read-count">0</span><span class="big-unit">/ <span id="total-count">0</span> 읽음</span></div>
+      <div class="stat-note" id="left-note">목록을 불러오는 중…</div>
+    </div>
+    <button type="button" class="reset-btn" id="reset-btn">체크 초기화</button>
+  </section>
+
+  <div class="confirm-bar" id="confirm-bar">
+    <span>읽음 체크를 전부 풀까요?</span>
+    <div class="confirm-actions">
+      <button type="button" class="btn-cancel" id="cancel-reset">취소</button>
+      <button type="button" class="btn-danger" id="do-reset">초기화</button>
+    </div>
+  </div>
+
+  <div class="chips" role="tablist" aria-label="필터">
+    <button type="button" class="chip active" role="tab" data-filter="all">전체</button>
+    <button type="button" class="chip" role="tab" data-filter="naver">네이버 <span class="cnt" id="cnt-naver"></span></button>
+    <button type="button" class="chip" role="tab" data-filter="kakao">카카오 <span class="cnt" id="cnt-kakao"></span></button>
+    <button type="button" class="chip" role="tab" data-filter="read">읽음</button>
+  </div>
+
+  <div class="search-box">
+    <input type="search" id="search-input" placeholder="웹툰 제목 검색" autocomplete="off" aria-label="웹툰 제목 검색">
+    <button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기">✕</button>
+  </div>
+
+  <div class="state-card" id="state-card" role="alert">
+    <div id="state-msg">목록을 불러오지 못했어요.</div>
+    <button type="button" id="state-retry">다시 불러오기</button>
+  </div>
+
+  <main class="board loading" id="board">
+    <div class="table-head">
+      <span style="text-align:center;">읽음</span>
+      <span>작품명</span>
+      <span style="text-align:center;">무료 회차</span>
+      <span style="text-align:right;">상태</span>
+    </div>
+    <div class="empty" id="empty">이 조건에 맞는 웹툰이 없어요.</div>
+  </main>
+
+  <div class="foot">
+    <span>제목·상태를 누르면 앱에서 열려요 (안드로이드 앱 직행 · 10초 뒤 읽음 처리)</span>
+    <span>새 업데이트는 자동으로 읽음 해제 · 읽은 작품은 48시간 뒤 목록에서 숨김</span>
+  </div>
+</div>
+
+<div class="ep-editor-backdrop" id="ep-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ep-editor-title">
+  <form class="ep-editor" id="ep-editor-form">
+    <div class="ep-editor-title" id="ep-editor-title">무료 회차 입력</div>
+    <div class="ep-editor-sub" id="ep-editor-sub">스크롤해서 회차를 누르거나 직접 입력하세요.</div>
+    <div class="ep-picker" id="ep-picker" role="listbox" aria-label="회차 선택"></div>
+    <input type="text" class="ep-editor-input" id="ep-editor-input" placeholder="직접 입력 (예: 42화, 완결)" autocomplete="off" aria-label="무료 회차 직접 입력">
+    <div class="ep-editor-actions">
+      <button type="button" class="btn-soft" id="ep-editor-cancel">취소</button>
+      <button type="submit" class="btn-save">저장</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var IS_ANDROID = /Android/i.test(navigator.userAgent || "");
+  var AUTO_READ_MS = 10000;
+  var READ_HIDE_MS = 2 * 24 * 60 * 60 * 1000;
+  var APP_PKG = { naver: "com.nhn.android.webtoon", kakao: "com.kakao.page" };
+  var FILTERS = ["all", "naver", "kakao", "read"];
+  var FILTER_KEY = "wt_filter";
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  var items = [];
+  var rowEls = new Map();
+  var filter = ssGet(FILTER_KEY);
+  if (FILTERS.indexOf(filter) === -1) filter = "all";
+  var searchQuery = "";
+
+  // ---------- 읽음 상태 ----------
+  function todayLabel() {
+    var d = new Date();
+    return String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0");
+  }
+  function isRead(id) { return lsGet("read:" + id) === "1"; }
+  function readDate(id) { return lsGet("read_at:" + id) || ""; }
+  function readTs(id) {
+    var v = Number(lsGet("read_ts:" + id) || 0);
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  }
+  function isReadExpired(id) {
+    if (!isRead(id)) return false;
+    var ts = readTs(id);
+    if (ts > 0) return (Date.now() - ts) >= READ_HIDE_MS;
+    var rd = readDate(id);
+    var m = /^(\d{1,2})\/(\d{1,2})$/.exec(rd);
+    if (!m) return false;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = new Date(now.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+    if (d.getTime() > today.getTime() + 86400000) {
+      d = new Date(now.getFullYear() - 1, Number(m[1]) - 1, Number(m[2]));
+    }
+    return (today.getTime() - d.getTime()) >= READ_HIDE_MS;
+  }
+  function setRead(id, val) {
+    if (val) {
+      lsSet("read:" + id, "1");
+      lsSet("read_at:" + id, todayLabel());
+      lsSet("read_ts:" + id, String(Date.now()));
+    } else {
+      lsDel("read:" + id);
+      lsDel("read_at:" + id);
+      lsDel("read_ts:" + id);
+    }
+  }
+
+  // ---------- 무료 회차 직접 입력 ----------
+  function savedEp(id) { return lsGet("ep:" + id) || ""; }
+  function setSavedEp(id, val) {
+    var clean = (val || "").trim();
+    if (clean) lsSet("ep:" + id, clean);
+    else lsDel("ep:" + id);
+  }
+
+  // ---------- 업데이트 감지(seen key) ----------
+  function seenKeyOf(item) {
+    return item.ep + "|" + item.updated + "|" + (item.up ? "1" : "0");
+  }
+
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/\s+/g, "");
+  }
+
+  function shortDate(iso) {
+    // "2026-12-30" -> "26.12.30"
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return iso || "";
+    return p[0].slice(2) + "." + p[1] + "." + p[2];
+  }
+
+  // ---------- 앱 직행 링크 ----------
+  function intentHref(item) {
+    var fallback = encodeURIComponent(item.url);
+    var pkg = APP_PKG[item.site];
+    if (item.site === "naver") {
+      return "intent://m.comic.naver.com/webtoon/list?titleId=" + item.content_id +
+        "#Intent;scheme=https;package=" + pkg +
+        ";S.browser_fallback_url=" + fallback + ";end";
+    }
+    return "intent://page.kakao.com/content/" + item.content_id +
+      "#Intent;scheme=https;package=" + pkg +
+      ";S.browser_fallback_url=" + fallback + ";end";
+  }
+  function appHref(item) {
+    return IS_ANDROID ? intentHref(item) : item.url;
+  }
+  window.wtIntentHref = intentHref;
+
+  // ---------- 토스트 ----------
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  // ---------- 10초 뒤 자동 읽음 ----------
+  var readTimers = {};
+  var readDeadlines = {};
+  function clearAutoRead(id) {
+    if (readTimers[id]) clearTimeout(readTimers[id]);
+    delete readTimers[id];
+    delete readDeadlines[id];
+  }
+  function fireAutoRead(id) {
+    clearAutoRead(id);
+    if (!isRead(id)) {
+      setRead(id, true);
+      render();
+    }
+  }
+  function scheduleAutoRead(id) {
+    if (isRead(id)) return;
+    clearAutoRead(id);
+    readDeadlines[id] = Date.now() + AUTO_READ_MS;
+    readTimers[id] = setTimeout(function () { fireAutoRead(id); }, AUTO_READ_MS);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    var now = Date.now();
+    Object.keys(readDeadlines).forEach(function (id) {
+      if (readDeadlines[id] <= now) fireAutoRead(id);
+    });
+  });
+
+  // ---------- 행 만들기 ----------
+  function buildRow(item) {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.dataset.id = item.id;
+    row.dataset.site = item.site;
+    row.dataset.up = item.up ? "1" : "0";
+
+    var cbWrap = document.createElement("label");
+    cbWrap.className = "cb-wrap";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "cb";
+    cb.setAttribute("aria-label", item.title + " 읽음 표시");
+    cb.addEventListener("change", function (e) {
+      clearAutoRead(item.id);
+      setRead(item.id, e.target.checked);
+      render();
+    });
+    cbWrap.appendChild(cb);
+
+    var href = appHref(item);
+    var titleLink = document.createElement("a");
+    titleLink.className = "title-link";
+    titleLink.href = href;
+    titleLink.dataset.httpsUrl = item.url;
+    var tl = document.createElement("span");
+    tl.className = "title-line";
+    tl.appendChild(document.createTextNode(item.title));
+    if (item.up) {
+      var upDot = document.createElement("span");
+      upDot.className = "up-dot";
+      upDot.textContent = "UP";
+      tl.appendChild(upDot);
+    }
+    var plat = document.createElement("span");
+    plat.className = "platform";
+    titleLink.appendChild(tl);
+    titleLink.appendChild(plat);
+    titleLink.addEventListener("click", function () { scheduleAutoRead(item.id); });
+
+    var epBtn = document.createElement("button");
+    epBtn.type = "button";
+    epBtn.className = "ep-col";
+    epBtn.setAttribute("aria-label", item.title + " 무료 회차 입력·수정");
+    var epMain = document.createElement("span");
+    var epSub = document.createElement("span");
+    epSub.className = "ep-sub";
+    epBtn.appendChild(epMain);
+    epBtn.appendChild(epSub);
+    epBtn.addEventListener("click", function () { openEpEditor(item); });
+
+    var goLink = document.createElement("a");
+    goLink.className = "go-link";
+    goLink.href = href;
+    goLink.dataset.httpsUrl = item.url;
+    goLink.setAttribute("aria-label", item.title + " 열기");
+    var goDate = document.createElement("span");
+    goDate.textContent = shortDate(item.updated);
+    var goBadge = document.createElement("span");
+    goBadge.className = "go-date";
+    goBadge.textContent = item.badge || ("총 " + item.max + "편");
+    goLink.appendChild(goDate);
+    goLink.appendChild(goBadge);
+    goLink.addEventListener("click", function () { scheduleAutoRead(item.id); });
+
+    row.appendChild(cbWrap);
+    row.appendChild(titleLink);
+    row.appendChild(epBtn);
+    row.appendChild(goLink);
+
+    return { row: row, cb: cb, plat: plat, epBtn: epBtn, epMain: epMain, epSub: epSub };
+  }
+
+  // ---------- 렌더 ----------
+  function render() {
+    var readTotal = 0;
+    var visible = 0;
+    var q = norm(searchQuery);
+
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var el = rowEls.get(item.id);
+      if (!el) continue;
+      var checked = isRead(item.id);
+      var expired = isReadExpired(item.id);
+      if (checked) readTotal++;
+
+      el.cb.checked = checked;
+      el.row.classList.toggle("done", checked);
+
+      // 플랫폼 줄: [배지] 요일/상태 · MM/DD 읽음
+      el.plat.textContent = "";
+      var badge = document.createElement("span");
+      badge.className = "site-badge site-" + item.site;
+      badge.textContent = item.site === "naver" ? "네이버" : "카카오";
+      el.plat.appendChild(badge);
+      var rd = checked ? readDate(item.id) : "";
+      el.plat.appendChild(document.createTextNode(" " + item.detail + (rd ? " · " + rd + " 읽음" : "")));
+
+      // 무료 회차
+      var customEp = savedEp(item.id);
+      if (customEp) {
+        el.epMain.textContent = customEp;
+        el.epSub.textContent = "직접 입력";
+        el.epBtn.classList.add("is-edited");
+      } else {
+        el.epMain.textContent = item.ep;
+        el.epSub.textContent = item.ep_note;
+        el.epBtn.classList.remove("is-edited");
+      }
+
+      var queryOk = q === "" || norm(item.title).indexOf(q) !== -1;
+      var show = queryOk && (
+        filter === "read" ? checked :
+        !expired && (
+          filter === "all" ||
+          (filter === "naver" && item.site === "naver") ||
+          (filter === "kakao" && item.site === "kakao")
+        )
+      );
+      el.row.classList.toggle("hidden", !show);
+      if (show) visible++;
+    }
+
+    document.getElementById("read-count").textContent = String(readTotal);
+    document.getElementById("total-count").textContent = String(items.length);
+    var left = items.length - readTotal;
+    document.getElementById("left-note").textContent = left === 0
+      ? "목록의 웹툰을 다 읽으셨어요!"
+      : "안 읽은 웹툰이 " + left + "편 남았어요.";
+    var emptyEl = document.getElementById("empty");
+    emptyEl.textContent = q === "" ? "이 조건에 맞는 웹툰이 없어요." : "검색 결과가 없어요.";
+    emptyEl.classList.toggle("show", visible === 0);
+
+    var chips = document.querySelectorAll(".chip");
+    for (var c = 0; c < chips.length; c++) {
+      var on = chips[c].dataset.filter === filter;
+      chips[c].classList.toggle("active", on);
+      chips[c].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  // ---------- 무료 회차 편집 시트 ----------
+  var editingId = null;
+  var epBackdrop = document.getElementById("ep-editor-backdrop");
+  var epInput = document.getElementById("ep-editor-input");
+  var epTitle = document.getElementById("ep-editor-title");
+  var epSubText = document.getElementById("ep-editor-sub");
+  var epPicker = document.getElementById("ep-picker");
+
+  function parseEpNum(val) {
+    var m = String(val || "").match(/\d+/);
+    return m ? parseInt(m[0], 10) : 0;
+  }
+  function openEpEditor(item) {
+    editingId = item.id;
+    var maxEp = item.max || 300;
+    epTitle.textContent = item.title + " 무료 회차";
+    epSubText.textContent = "1화 ~ " + maxEp + "화 중 스크롤해서 탭하거나 직접 입력하세요.";
+    var currentVal = savedEp(item.id) || item.ep || "";
+    var currentNum = parseEpNum(currentVal);
+    epInput.value = savedEp(item.id);
+
+    var frag = document.createDocumentFragment();
+    for (var n = 1; n <= maxEp; n++) {
+      (function (num) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ep-opt" + (num === currentNum ? " selected" : "");
+        btn.textContent = num + "화";
+        btn.addEventListener("click", function () {
+          setSavedEp(item.id, num + "화");
+          render();
+          closeEpEditor();
+        });
+        frag.appendChild(btn);
+      })(n);
+    }
+    epPicker.innerHTML = "";
+    epPicker.appendChild(frag);
+    epBackdrop.classList.add("show");
+    setTimeout(function () {
+      var sel = epPicker.querySelector(".selected");
+      if (sel) sel.scrollIntoView({ block: "center" });
+      else epPicker.scrollTop = 0;
+    }, 40);
+  }
+  function closeEpEditor() {
+    editingId = null;
+    epBackdrop.classList.remove("show");
+  }
+  document.getElementById("ep-editor-cancel").addEventListener("click", closeEpEditor);
+  epBackdrop.addEventListener("click", function (e) { if (e.target === epBackdrop) closeEpEditor(); });
+  document.getElementById("ep-editor-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (editingId) {
+      setSavedEp(editingId, epInput.value);
+      render();
+    }
+    closeEpEditor();
+  });
+
+  // ---------- 칩 / 검색 / 초기화 ----------
+  document.querySelectorAll(".chip").forEach(function (ch) {
+    ch.addEventListener("click", function () {
+      filter = ch.dataset.filter;
+      ssSet(FILTER_KEY, filter);
+      render();
+    });
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    document.getElementById("confirm-bar").classList.add("show");
+  });
+  document.getElementById("cancel-reset").addEventListener("click", function () {
+    document.getElementById("confirm-bar").classList.remove("show");
+  });
+  document.getElementById("do-reset").addEventListener("click", function () {
+    items.forEach(function (item) { setRead(item.id, false); clearAutoRead(item.id); });
+    document.getElementById("confirm-bar").classList.remove("show");
+    render();
+  });
+
+  var searchInput = document.getElementById("search-input");
+  var searchClear = document.getElementById("search-clear");
+  function syncSearchClear() {
+    searchClear.classList.toggle("show", searchInput.value.length > 0);
+  }
+  searchInput.addEventListener("input", function () {
+    searchQuery = searchInput.value;
+    syncSearchClear();
+    render();
+  });
+  searchClear.addEventListener("click", function () {
+    searchInput.value = "";
+    searchQuery = "";
+    syncSearchClear();
+    render();
+    searchInput.focus();
+  });
+
+  // ---------- 데이터 불러오기 ----------
+  function showState(msg, retry) {
+    var card = document.getElementById("state-card");
+    document.getElementById("state-msg").textContent = msg;
+    document.getElementById("state-retry").style.display = retry ? "" : "none";
+    card.classList.add("show");
+    document.getElementById("board").classList.add("loading");
+  }
+  function hideState() {
+    document.getElementById("state-card").classList.remove("show");
+    document.getElementById("board").classList.remove("loading");
+  }
+
+  function load() {
+    document.getElementById("state-card").classList.remove("show");
+    document.getElementById("board").classList.add("loading");
+    document.getElementById("sub-info").textContent = "불러오는 중…";
+    fetch("data.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) { init(data); })
+      .catch(function (err) {
+        showState("목록(data.json)을 불러오지 못했어요. (" + (err && err.message ? err.message : "오류") + ")\n인터넷 연결을 확인한 뒤 다시 시도해 주세요.", true);
+        document.getElementById("sub-info").textContent = "불러오기 실패";
+      });
+  }
+
+  function init(data) {
+    var list = Array.isArray(data.items) ? data.items.slice() : [];
+    // 최근 업데이트순(updated 내림차순), 같으면 UP 우선 (안정 정렬)
+    list.sort(function (a, b) {
+      if (a.updated !== b.updated) return a.updated < b.updated ? 1 : -1;
+      return (b.up ? 1 : 0) - (a.up ? 1 : 0);
+    });
+    items = list;
+
+    // 기준 시각 / 편수
+    var src = data.sources || {};
+    var naverCnt = (src.naver && src.naver.count) || list.filter(function (x) { return x.site === "naver"; }).length;
+    var kakaoCnt = (src.kakao && src.kakao.count) || list.filter(function (x) { return x.site === "kakao"; }).length;
+    var parts = [];
+    if (src.naver && src.naver.checked_at) parts.push("네이버 " + src.naver.checked_at);
+    if (src.kakao && src.kakao.checked_at) parts.push("카카오 " + src.kakao.checked_at);
+    parts.push("전체 " + list.length + "편");
+    document.getElementById("sub-info").textContent = "기준: " + parts.join(" · ");
+    document.getElementById("cnt-naver").textContent = String(naverCnt);
+    document.getElementById("cnt-kakao").textContent = String(kakaoCnt);
+
+    // 업데이트 감지: seen key가 바뀌었으면 읽음 해제
+    var autoUnread = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var key = seenKeyOf(it);
+      var prev = lsGet("seen:" + it.id);
+      if (prev !== null && prev !== key && isRead(it.id)) {
+        setRead(it.id, false);
+        clearAutoRead(it.id);
+        autoUnread++;
+      }
+      if (prev !== key) lsSet("seen:" + it.id, key);
+    }
+
+    // 행 그리기
+    var board = document.getElementById("board");
+    var emptyEl = document.getElementById("empty");
+    rowEls.forEach(function (el) { if (el.row.parentNode) el.row.parentNode.removeChild(el.row); });
+    rowEls.clear();
+    var frag = document.createDocumentFragment();
+    for (var j = 0; j < list.length; j++) {
+      var built = buildRow(list[j]);
+      rowEls.set(list[j].id, built);
+      frag.appendChild(built.row);
+    }
+    board.insertBefore(frag, emptyEl);
+
+    document.title = "내 웹툰 보드";
+    render();
+    hideState();
+    if (autoUnread > 0) {
+      showToast("새 업데이트 " + autoUnread + "편을 안 읽음으로 되돌렸어요");
+    }
+  }
+
+  document.getElementById("state-retry").addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>

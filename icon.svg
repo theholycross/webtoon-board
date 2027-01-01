@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="내 웹툰 보드">
+  <rect width="512" height="512" rx="112" fill="#16A34A"/>
+  <rect x="116" y="104" width="280" height="304" rx="40" fill="#FFFFFF"/>
+  <rect x="164" y="168" width="184" height="26" rx="13" fill="#16A34A"/>
+  <rect x="164" y="232" width="136" height="26" rx="13" fill="#C9E8D5"/>
+  <rect x="164" y="296" width="160" height="26" rx="13" fill="#C9E8D5"/>
+  <circle cx="342" cy="358" r="62" fill="#111214"/>
+  <path d="M312 358 l22 22 l40 -46" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
