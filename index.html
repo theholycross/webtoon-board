@@ -761,18 +761,12 @@ button.ep-col.is-edited {
     return p[0].slice(2) + "." + p[1] + "." + p[2];
   }
 
-  // ---------- 앱 직행 링크 (공식 커스텀 스킴) ----------
+  // ---------- 앱 직행 링크 (공식 커스텀 스킴 직접 호출) ----------
   function intentHref(item) {
-    var fallback = encodeURIComponent(item.url);
-    var pkg = APP_PKG[item.site];
     if (item.site === "naver") {
-      return "intent://contentList?version=2&titleId=" + item.content_id + "&league=WEBTOON" +
-        "#Intent;scheme=webtoonkr;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=" + pkg +
-        ";S.browser_fallback_url=" + fallback + ";end";
+      return "webtoonkr://contentList?version=2&titleId=" + item.content_id + "&league=WEBTOON";
     }
-    return "intent://open/content?series_id=" + item.content_id +
-      "#Intent;scheme=kakaopage;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=" + pkg +
-      ";S.browser_fallback_url=" + fallback + ";end";
+    return "kakaopage://open/content?series_id=" + item.content_id;
   }
   function appHref(item) {
     return IS_ANDROID ? intentHref(item) : item.url;
