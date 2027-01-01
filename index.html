@@ -378,6 +378,24 @@ button.ep-col.is-edited {
   font-weight: 700;
   color: var(--red);
 }
+.daily-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  vertical-align: middle;
+  background: rgba(217, 119, 6, .16);
+  color: #B45309;
+}
+@media (prefers-color-scheme: dark) {
+  .daily-badge {
+    background: rgba(251, 191, 36, .22);
+    color: #FBBF24;
+  }
+}
 .platform {
   font-size: 12px;
   color: var(--quiet);
@@ -629,10 +647,10 @@ button.ep-col.is-edited {
   </div>
 
   <div class="chips" role="tablist" aria-label="필터">
-    <button type="button" class="chip active" role="tab" data-filter="all">전체</button>
+    <button type="button" class="chip active" role="tab" data-filter="all">전체 <span class="cnt" id="cnt-all"></span></button>
     <button type="button" class="chip" role="tab" data-filter="naver">네이버 <span class="cnt" id="cnt-naver"></span></button>
     <button type="button" class="chip" role="tab" data-filter="kakao">카카오 <span class="cnt" id="cnt-kakao"></span></button>
-    <button type="button" class="chip" role="tab" data-filter="read">읽음</button>
+    <button type="button" class="chip" role="tab" data-filter="read">읽음 <span class="cnt" id="cnt-read"></span></button>
   </div>
 
   <div class="search-box">
@@ -848,6 +866,12 @@ button.ep-col.is-edited {
       upDot.textContent = "UP";
       tl.appendChild(upDot);
     }
+    if (item.kind === "daily") {
+      var dailyBadge = document.createElement("span");
+      dailyBadge.className = "daily-badge";
+      dailyBadge.textContent = "매일+무료";
+      tl.appendChild(dailyBadge);
+    }
     var plat = document.createElement("span");
     plat.className = "platform";
     titleLink.appendChild(tl);
@@ -911,7 +935,10 @@ button.ep-col.is-edited {
       badge.textContent = item.site === "naver" ? "네이버" : "카카오";
       el.plat.appendChild(badge);
       var rd = checked ? readDate(item.id) : "";
-      el.plat.appendChild(document.createTextNode(" " + item.detail + (rd ? " · " + rd + " 읽음" : "")));
+      var detailText = item.kind === "daily"
+        ? String(item.detail || "").replace(/^매일\+무료\s*·\s*/, "")
+        : item.detail;
+      el.plat.appendChild(document.createTextNode(" " + detailText + (rd ? " · " + rd + " 읽음" : "")));
 
       // 무료 회차
       var customEp = savedEp(item.id);
@@ -940,6 +967,8 @@ button.ep-col.is-edited {
 
     document.getElementById("read-count").textContent = String(readTotal);
     document.getElementById("total-count").textContent = String(items.length);
+    document.getElementById("cnt-all").textContent = String(items.length);
+    document.getElementById("cnt-read").textContent = String(readTotal);
     var left = items.length - readTotal;
     document.getElementById("left-note").textContent = left === 0
       ? "목록의 웹툰을 다 읽으셨어요!"
@@ -1098,12 +1127,22 @@ button.ep-col.is-edited {
     var naverCnt = (src.naver && src.naver.count) || list.filter(function (x) { return x.site === "naver"; }).length;
     var kakaoCnt = (src.kakao && src.kakao.count) || list.filter(function (x) { return x.site === "kakao"; }).length;
     var parts = [];
-    if (src.naver && src.naver.checked_at) parts.push("네이버 " + src.naver.checked_at);
+    if (src.naver && src.naver.checked_at) {
+      var naverTxt = "네이버 " + src.naver.checked_at;
+      if (src.naver.daily_checked_at) {
+        var dAt = String(src.naver.daily_checked_at);
+        var dShort = (dAt.slice(0, 10) === String(src.naver.checked_at).slice(0, 10)) ? dAt.slice(11) : dAt;
+        naverTxt += " (매일+무료 " + dShort + ")";
+      }
+      parts.push(naverTxt);
+    }
     if (src.kakao && src.kakao.checked_at) parts.push("카카오 " + src.kakao.checked_at);
     parts.push("전체 " + list.length + "편");
     document.getElementById("sub-info").textContent = "기준: " + parts.join(" · ");
+    document.getElementById("cnt-all").textContent = String(list.length);
     document.getElementById("cnt-naver").textContent = String(naverCnt);
     document.getElementById("cnt-kakao").textContent = String(kakaoCnt);
+    document.getElementById("cnt-read").textContent = "0";
 
     // 업데이트 감지: seen key가 바뀌었으면 읽음 해제
     var autoUnread = 0;
