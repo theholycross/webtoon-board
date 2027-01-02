@@ -1,6 +1,6 @@
 {
  "title": "내 웹툰 보드",
- "generated_at": "2027-01-02T09:49:17+09:00",
+ "generated_at": "2027-01-02T15:10:18+09:00",
  "sources": {
   "naver": {
    "name": "네이버웹툰",
@@ -11,7 +11,7 @@
   },
   "kakao": {
    "name": "카카오페이지",
-   "checked_at": "2027-01-02 09:00",
+   "checked_at": "2027-01-02 15:00",
    "count": 33
   }
  },
@@ -1517,14 +1517,14 @@
    "content_id": "68303310",
    "title": "나 혼자 EX급 소환수",
    "platform": "카카오페이지",
-   "detail": "3다무 · 연재중",
+   "detail": "기다무 · 연재중",
    "kind": "waitfree",
    "ep": "35화",
    "ep_note": "다음 화",
    "updated": "2026-08-27",
    "up": false,
    "max": 51,
-   "badge": "3다무 1장",
+   "badge": "기다무 1장",
    "url": "https://page.kakao.com/content/68303310/"
   },
   {
@@ -2061,14 +2061,14 @@
    "content_id": "54872059",
    "title": "로그인 무림",
    "platform": "카카오페이지",
-   "detail": "기다무 · 연재중",
+   "detail": "3다무 · 연재중",
    "kind": "waitfree",
    "ep": "26화",
    "ep_note": "다음 화",
    "updated": "2020-06-27",
    "up": false,
    "max": 259,
-   "badge": "기다무 1장",
+   "badge": "3다무 1장",
    "url": "https://page.kakao.com/content/54872059/"
   },
   {
