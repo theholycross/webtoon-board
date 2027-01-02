@@ -901,8 +901,11 @@ h1 {
 
   function init(data) {
     var list = Array.isArray(data.items) ? data.items.slice() : [];
-    // 최근 업데이트순(updated 내림차순), 같으면 UP 우선 (안정 정렬)
+    // 매일+무료 맨 위, 각 묶음 안은 최근 업데이트순(updated 내림차순) · 같으면 UP 우선
     list.sort(function (a, b) {
+      var aDaily = a.kind === "daily" ? 1 : 0;
+      var bDaily = b.kind === "daily" ? 1 : 0;
+      if (aDaily !== bDaily) return bDaily - aDaily;
       if (a.updated !== b.updated) return a.updated < b.updated ? 1 : -1;
       return (b.up ? 1 : 0) - (a.up ? 1 : 0);
     });
