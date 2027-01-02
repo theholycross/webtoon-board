@@ -1,6 +1,6 @@
 {
  "title": "내 웹툰 보드",
- "generated_at": "2027-01-02T08:18:01+09:00",
+ "generated_at": "2027-01-02T09:49:17+09:00",
  "sources": {
   "naver": {
    "name": "네이버웹툰",
@@ -11,16 +11,16 @@
   },
   "kakao": {
    "name": "카카오페이지",
-   "checked_at": "2027-01-01 16:54",
-   "count": 36
+   "checked_at": "2027-01-02 09:00",
+   "count": 33
   }
  },
  "counts": {
-  "total": 142,
+  "total": 139,
   "naver": 106,
   "naver_free": 64,
   "naver_daily": 42,
-  "kakao": 36
+  "kakao": 33
  },
  "items": [
   {
@@ -984,6 +984,22 @@
    "url": "https://m.comic.naver.com/webtoon/list?titleId=819912"
   },
   {
+   "site": "kakao",
+   "id": "kp-71476976",
+   "content_id": "71476976",
+   "title": "슬라임 합성으로 만능 농사꾼",
+   "platform": "카카오페이지",
+   "detail": "기다무 · 연재중",
+   "kind": "waitfree",
+   "ep": "12화",
+   "ep_note": "다음 화",
+   "updated": "2026-12-18",
+   "up": true,
+   "max": 23,
+   "badge": "기다무 1장",
+   "url": "https://page.kakao.com/content/71476976/"
+  },
+  {
    "site": "naver",
    "id": "naver-850964",
    "content_id": "850964",
@@ -1062,22 +1078,6 @@
    "max": 20,
    "badge": "총 20편",
    "url": "https://m.comic.naver.com/webtoon/list?titleId=857374"
-  },
-  {
-   "site": "kakao",
-   "id": "kp-71481606",
-   "content_id": "71481606",
-   "title": "천마가 탑을 박살 냄",
-   "platform": "카카오페이지",
-   "detail": "기다무 · 연재중",
-   "kind": "waitfree",
-   "ep": "6화",
-   "ep_note": "다음 화",
-   "updated": "2026-11-30",
-   "up": false,
-   "max": 24,
-   "badge": "기다무 1장",
-   "url": "https://page.kakao.com/content/71481606/"
   },
   {
    "site": "naver",
@@ -1320,22 +1320,6 @@
    "url": "https://m.comic.naver.com/webtoon/list?titleId=853831"
   },
   {
-   "site": "kakao",
-   "id": "kp-64007563",
-   "content_id": "64007563",
-   "title": "천재 궁수의 스트리밍",
-   "platform": "카카오페이지",
-   "detail": "기다무 · 연재중",
-   "kind": "waitfree",
-   "ep": "112화",
-   "ep_note": "다음 화",
-   "updated": "2026-10-22",
-   "up": true,
-   "max": 122,
-   "badge": "기다무 1장",
-   "url": "https://page.kakao.com/content/64007563/"
-  },
-  {
    "site": "naver",
    "id": "naver-843886",
    "content_id": "843886",
@@ -1398,22 +1382,6 @@
    "max": 51,
    "badge": "총 51편",
    "url": "https://m.comic.naver.com/webtoon/list?titleId=843901"
-  },
-  {
-   "site": "kakao",
-   "id": "kp-62302584",
-   "content_id": "62302584",
-   "title": "2레벨로 회귀한 무신",
-   "platform": "카카오페이지",
-   "detail": "기다무 · 연재중",
-   "kind": "waitfree",
-   "ep": "127화",
-   "ep_note": "다음 화",
-   "updated": "2026-10-14",
-   "up": false,
-   "max": 141,
-   "badge": "기다무 1장",
-   "url": "https://page.kakao.com/content/62302584/"
   },
   {
    "site": "naver",
@@ -1679,9 +1647,9 @@
    "platform": "카카오페이지",
    "detail": "3다무 · 연재중",
    "kind": "waitfree",
-   "ep": "194화",
+   "ep": "195화",
    "ep_note": "다음 화",
-   "updated": "2026-07-07",
+   "updated": "2026-07-14",
    "up": false,
    "max": 205,
    "badge": "3다무 1장",
@@ -1698,7 +1666,7 @@
    "ep": "89화",
    "ep_note": "다음 화",
    "updated": "2026-07-02",
-   "up": true,
+   "up": false,
    "max": 107,
    "badge": "기다무 1장",
    "url": "https://page.kakao.com/content/62263340/"
@@ -1730,8 +1698,8 @@
    "ep": "322화",
    "ep_note": "다음 화",
    "updated": "2026-05-22",
-   "up": false,
-   "max": 355,
+   "up": true,
+   "max": 356,
    "badge": "기다무 1장",
    "url": "https://page.kakao.com/content/54727849/"
   },
@@ -1746,26 +1714,10 @@
    "ep": "31화",
    "ep_note": "다음 화",
    "updated": "2026-05-14",
-   "up": false,
-   "max": 105,
+   "up": true,
+   "max": 106,
    "badge": "기다무 1장",
    "url": "https://page.kakao.com/content/69235350/"
-  },
-  {
-   "site": "kakao",
-   "id": "kp-69234819",
-   "content_id": "69234819",
-   "title": "나만 아는 최강 직업을 선택했습니다",
-   "platform": "카카오페이지",
-   "detail": "기다무 · 완결",
-   "kind": "waitfree",
-   "ep": "13화",
-   "ep_note": "다음 화",
-   "updated": "2026-05-14",
-   "up": false,
-   "max": 75,
-   "badge": "기다무 1장",
-   "url": "https://page.kakao.com/content/69234819/"
   },
   {
    "site": "naver",
@@ -1967,7 +1919,7 @@
    "platform": "카카오페이지",
    "detail": "기다무 · 연재중",
    "kind": "waitfree",
-   "ep": "10화",
+   "ep": "11화",
    "ep_note": "다음 화",
    "updated": "2023-10-07",
    "up": false,
